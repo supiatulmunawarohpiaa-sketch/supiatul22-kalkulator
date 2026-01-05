@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Online Sejagat</title>
+    <style>
+        /* CSS: Mengatur tampilan agar rapi dan modern */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .calculator {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            width: 320px;
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            font-size: 32px;
+            text-align: right;
+            margin-bottom: 20px;
+            border: none;
+            background: #f0f0f0;
+            padding: 10px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            color: #333;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 60px;
+            border-radius: 12px;
+            border: none;
+            background-color: #e0e0e0;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .operator {
+            background-color: #ff9500;
+            color: white;
+        }
+
+        .operator:hover {
+            background-color: #e68600;
+        }
+
+        .equals {
+            background-color: #2ecc71;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .equals:hover {
+            background-color: #27ae60;
+        }
+
+        .clear {
+            background-color: #e74c3c;
+            color: white;
+            grid-column: span 2;
+        }
+
+        .clear:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" readonly placeholder="0">
+        
+        <div class="buttons">
+            <button class="clear" onclick="hapusLayar()">C</button>
+            <button class="operator" onclick="tambahKeLayar('/')">/</button>
+            <button class="operator" onclick="tambahKeLayar('*')">x</button>
+            
+            <button onclick="tambahKeLayar('7')">7</button>
+            <button onclick="tambahKeLayar('8')">8</button>
+            <button onclick="tambahKeLayar('9')">9</button>
+            <button class="operator" onclick="tambahKeLayar('-')">-</button>
+            
+            <button onclick="tambahKeLayar('4')">4</button>
+            <button onclick="tambahKeLayar('5')">5</button>
+            <button onclick="tambahKeLayar('6')">6</button>
+            <button class="operator" onclick="tambahKeLayar('+')">+</button>
+            
+            <button onclick="tambahKeLayar('1')">1</button>
+            <button onclick="tambahKeLayar('2')">2</button>
+            <button onclick="tambahKeLayar('3')">3</button>
+            <button onclick="hitungHasil()" class="equals">=</button>
+            
+            <button onclick="tambahKeLayar('0')" style="grid-column: span 2;">0</button>
+            <button onclick="tambahKeLayar('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        /* JavaScript: Logika matematika */
+        const display = document.getElementById('display');
+
+        function tambahKeLayar(input) {
+            display.value += input;
+        }
+
+        function hapusLayar() {
+            display.value = "";
+        }
+
+        function hitungHasil() {
+            try {
+                // eval() menjalankan string sebagai operasi matematika
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = "Error";
+            }
+        }
+    </script>
+
+</body>
+</html>
